@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive User Login</title>
+    <style>
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .form-card {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        
+        h2 {
+            text-align: center;
+            color: #d83a56; 
+            font-size: 32px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+       
+        label {
+            display: block;
+            font-weight: bold; 
+            margin-bottom: 8px;
+            color: #444;
+            font-size: 14px;
+        }
+
+       
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffeaa7; 
+            background-color: #fff9e6; 
+            border-radius: 10px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #f5576c;
+            background-color: #ffffff;
+            box-shadow: 0 0 8px rgba(245, 87, 108, 0.2);
+        }
+
+       
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #e00a0a; 
+            color: rgb(7, 220, 248);
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            box-shadow: 0 4px 15px rgba(46, 213, 115, 0.3);
+        }
+
+        .submit-btn:hover {
+            background-color: #26af5f;
+            transform: scale(1.02);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+       
+        .form-card:hover {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-card">
+    <h2>User Registration</h2>
+    <form id="loginForm">
+        <div class="form-group">
+            <label for="userName">Name</label>
+            <input type="text" id="userName" placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+            <label for="userEmail">Email</label>
+            <input type="email" id="userEmail" placeholder="example@email.com">
+        </div>
+
+        <div class="form-group">
+            <label for="userPassword">Password</label>
+            <input type="password" id="userPassword" placeholder="Enter password">
+        </div>
+
+        <div class="form-group">
+            <label for="userAge">Age</label>
+            <input type="number" id="userAge" placeholder="Your age">
+        </div>
+
+        <div class="form-group">
+            <label for="userAddress">Address</label>
+            <textarea id="userAddress" rows="2" placeholder="Your current address"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit</button>
+    </form>
+</div>
+
+<script>
+    
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault(); 
+
+       
+        const name = document.getElementById('userName').value;
+        const email = document.getElementById('userEmail').value;
+        const pass = document.getElementById('userPassword').value;
+        const age = document.getElementById('userAge').value;
+        const addr = document.getElementById('userAddress').value;
+
+        
+        if (name === "" || email === "" || pass === "" || age === "" || addr === "") {
+            alert("❌ Please fill in all fields!");
+            return;
+        }
+
+        if (pass.length < 6) {
+            alert("❌ Password must be at least 6 characters!");
+            return;
+        }
+
+        if (age < 1 || age > 120) {
+            alert("❌ Please enter a valid age.");
+            return;
+        }
+
+       
+        alert("🎉 Successfully Login!\nWelcome, " + name + "!");
+        
+     
+        document.getElementById('loginForm').reset();
+    });
+</script>
+
+</body>
+</html>
