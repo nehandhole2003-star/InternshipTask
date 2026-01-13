@@ -145,22 +145,22 @@
 
         
         if (name === "" || email === "" || pass === "" || age === "" || addr === "") {
-            alert("❌ Please fill in all fields!");
+            alert("Please fill in all fields!");
             return;
         }
 
         if (pass.length < 6) {
-            alert("❌ Password must be at least 6 characters!");
+            alert("Password must be at least 6 characters!");
             return;
         }
 
         if (age < 1 || age > 120) {
-            alert("❌ Please enter a valid age.");
+            alert("Please enter a valid age.");
             return;
         }
 
        
-        alert("🎉 Successfully Login!\nWelcome, " + name + "!");
+        alert("Successfully Login!\nWelcome, " + name + "!");
         
      
         document.getElementById('loginForm').reset();

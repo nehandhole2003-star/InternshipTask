@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Auth</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      width: 320px;
+      border-radius: 10px;
+      display: none;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      animation: fade 0.5s;
+    }
+
+    @keyframes fade {
+      from {opacity: 0; transform: scale(0.9);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    h2 {
+      text-align: center;
+      color: #764ba2;
+    }
+
+    input {
+      width: 100%;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #764ba2;
+      box-shadow: 0 0 5px #764ba2;
+    }
+
+    input[readonly] {
+      background: #f2f2f2;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #764ba2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 8px;
+    }
+
+    button:hover { background: #5a3f91; }
+
+    .green { background:#2ecc71; }
+    .red { background:#e74c3c; }
+
+    p {
+      text-align: center;
+      color: #555;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- SIGN UP -->
+<div class="box" id="signupBox">
+  <h2>Sign Up</h2>
+  <input id="name" placeholder="Full Name">
+  <input id="email" placeholder="Email">
+  <input id="phone" placeholder="Phone No">
+  <input id="age" placeholder="Age">
+  <input id="address" placeholder="Address">
+  <input id="pin" placeholder="Pin Code">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="signup()">Register</button>
+  <p onclick="showLogin()">Already have account?</p>
+</div>
+
+<!-- LOGIN -->
+<div class="box" id="loginBox">
+  <h2>Login</h2>
+  <input id="loginEmail" placeholder="Email">
+  <input id="loginPassword" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- PROFILE -->
+<div class="box" id="profileBox">
+  <h2>Profile</h2>
+
+  <input id="pname" readonly>
+  <input id="pemail" readonly>
+  <input id="pphone" readonly>
+  <input id="page" readonly>
+  <input id="paddress" readonly>
+  <input id="ppin" readonly>
+
+  <button onclick="enableEdit()">Update Profile</button>
+  <button class="green" id="saveBtn" onclick="saveProfile()" style="display:none">Save</button>
+  <button class="red" id="cancelBtn" onclick="cancelEdit()" style="display:none">Cancel</button>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+  const signupBox = document.getElementById("signupBox");
+  const loginBox = document.getElementById("loginBox");
+  const profileBox = document.getElementById("profileBox");
+
+  const nameInput = document.getElementById("name");
+  const emailInput = document.getElementById("email");
+  const phoneInput = document.getElementById("phone");
+  const ageInput = document.getElementById("age");
+  const addressInput = document.getElementById("address");
+  const pinInput = document.getElementById("pin");
+  const passwordInput = document.getElementById("password");
+
+  const loginEmail = document.getElementById("loginEmail");
+  const loginPassword = document.getElementById("loginPassword");
+
+  const pname = document.getElementById("pname");
+  const pemail = document.getElementById("pemail");
+  const pphone = document.getElementById("pphone");
+  const page = document.getElementById("page");
+  const paddress = document.getElementById("paddress");
+  const ppin = document.getElementById("ppin");
+
+  const saveBtn = document.getElementById("saveBtn");
+  const cancelBtn = document.getElementById("cancelBtn");
+
+  let backupUser = null;
+
+  showSignup();
+
+  function hideAll() {
+    signupBox.style.display = "none";
+    loginBox.style.display = "none";
+    profileBox.style.display = "none";
+  }
+
+  function showSignup() {
+    hideAll();
+    signupBox.style.display = "block";
+  }
+
+  function showLogin() {
+    hideAll();
+    loginBox.style.display = "block";
+  }
+
+  function showProfile(user) {
+    hideAll();
+    profileBox.style.display = "block";
+
+    pname.value = user.name;
+    pemail.value = user.email;
+    pphone.value = user.phone;
+    page.value = user.age;
+    paddress.value = user.address;
+    ppin.value = user.pin;
+  }
+
+  function signup() {
+    if (!nameInput.value || !emailInput.value || !phoneInput.value ||
+        !ageInput.value || !addressInput.value || !pinInput.value || !passwordInput.value) {
+      alert("All fields required");
+      return;
+    }
+
+    if (passwordInput.value.length < 6) {
+      alert("Password min 6 characters");
+      return;
+    }
+
+    let user = {
+      name: nameInput.value,
+      email: emailInput.value,
+      phone: phoneInput.value,
+      age: ageInput.value,
+      address: addressInput.value,
+      pin: pinInput.value,
+      password: passwordInput.value
+    };
+
+    localStorage.setItem("user", JSON.stringify(user));
+    alert("Registered Successfully");
+    showLogin();
+    loginEmail.value = emailInput.value;
+  }
+
+  function login() {
+    let savedUser = JSON.parse(localStorage.getItem("user"));
+    if (!savedUser) return alert("No user found");
+
+    if (loginEmail.value === savedUser.email &&
+        loginPassword.value === savedUser.password) {
+      showProfile(savedUser);
+    } else {
+      alert("Wrong Email or Password");
+    }
+  }
+
+  function enableEdit() {
+    backupUser = { ...JSON.parse(localStorage.getItem("user")) };
+
+    [pname,pemail,pphone,page,paddress,ppin].forEach(i => i.readOnly = false);
+    saveBtn.style.display = "block";
+    cancelBtn.style.display = "block";
+  }
+
+  function saveProfile() {
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    user.name = pname.value;
+    user.email = pemail.value;
+    user.phone = pphone.value;
+    user.age = page.value;
+    user.address = paddress.value;
+    user.pin = ppin.value;
+
+    localStorage.setItem("user", JSON.stringify(user));
+    alert("Profile Updated");
+    cancelEdit();
+  }
+
+  function cancelEdit() {
+    pname.value = backupUser.name;
+    pemail.value = backupUser.email;
+    pphone.value = backupUser.phone;
+    page.value = backupUser.age;
+    paddress.value = backupUser.address;
+    ppin.value = backupUser.pin;
+
+    [pname,pemail,pphone,page,paddress,ppin].forEach(i => i.readOnly = true);
+    saveBtn.style.display = "none";
+    cancelBtn.style.display = "none";
+  }
+
+  function logout() {
+    showLogin();
+  }
+</script>
+
+</body>
+</html>

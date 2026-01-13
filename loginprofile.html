@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Sign-Up</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      width: 320px;
+      border-radius: 10px;
+      display: none;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      animation: fade 0.5s;
+    }
+
+    @keyframes fade {
+      from {opacity: 0; transform: scale(0.9);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    h2 {
+      text-align: center;
+      color: #764ba2;
+    }
+
+    input {
+      width: 100%;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #764ba2;
+      box-shadow: 0 0 5px #764ba2;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #764ba2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #5a3f91;
+    }
+
+    p {
+      text-align: center;
+      color: #555;
+      cursor: pointer;
+    }
+
+    .profile p {
+      text-align: left;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box" id="signupBox">
+  <h2>Sign Up</h2>
+  <input id="name" placeholder="Full Name">
+  <input id="email" placeholder="Email">
+  <input id="phone" placeholder="Phone No">
+  <input id="age" placeholder="Age">
+  <input id="address" placeholder="Address">
+  <input id="pin" placeholder="Pin Code">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="signup()">Register</button>
+  <p onclick="showLogin()">Already have account?</p>
+</div>
+
+
+<div class="box" id="loginBox">
+  <h2>Login</h2>
+  <input id="loginEmail" placeholder="Email">
+  <input id="loginPassword" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+
+<div class="box profile" id="profileBox">
+  <h2>Profile</h2>
+  <p id="profileData"></p>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+ 
+  const signupBox = document.getElementById("signupBox");
+  const loginBox = document.getElementById("loginBox");
+  const profileBox = document.getElementById("profileBox");
+
+  const nameInput = document.getElementById("name");
+  const emailInput = document.getElementById("email");
+  const phoneInput = document.getElementById("phone");
+  const ageInput = document.getElementById("age");
+  const addressInput = document.getElementById("address");
+  const pinInput = document.getElementById("pin");
+  const passwordInput = document.getElementById("password");
+
+  const loginEmail = document.getElementById("loginEmail");
+  const loginPassword = document.getElementById("loginPassword");
+  const profileData = document.getElementById("profileData");
+
+  showSignup();
+
+  function hideAll() {
+    signupBox.style.display = "none";
+    loginBox.style.display = "none";
+    profileBox.style.display = "none";
+  }
+
+  function showSignup() {
+    hideAll();
+    signupBox.style.display = "block";
+  }
+
+  function showLogin() {
+    hideAll();
+    loginBox.style.display = "block";
+  }
+
+  function showProfile(user) {
+    hideAll();
+    profileBox.style.display = "block";
+    profileData.innerHTML = `
+      Name: ${user.name}<br><br>
+      Email: ${user.email}<br><br>
+      Phone No: ${user.phone}<br><br>
+      Age: ${user.age}<br><br>
+      Address: ${user.address}<br><br>
+      Pin Code: ${user.pin}
+    `;
+  }
+
+  function signup() {
+    if (
+      !nameInput.value || !emailInput.value || !phoneInput.value ||
+      !ageInput.value || !addressInput.value || !pinInput.value || !passwordInput.value
+    ) {
+      alert("All fields are required");
+      return;
+    }
+
+    if (passwordInput.value.length < 6) {
+      alert("Password must be at least 6 characters");
+      return;
+    }
+
+    let user = {
+      name: nameInput.value,
+      email: emailInput.value,
+      phone: phoneInput.value,
+      age: ageInput.value,
+      address: addressInput.value,
+      pin: pinInput.value,
+      password: passwordInput.value
+    };
+
+    localStorage.setItem("user", JSON.stringify(user));
+    alert("Registered Successfully");
+
+    showLogin();
+    loginEmail.value = emailInput.value; 
+  }
+
+  function login() {
+    let savedUser = JSON.parse(localStorage.getItem("user"));
+
+    if (!savedUser) {
+      alert("No user found");
+      return;
+    }
+
+    if (
+      loginEmail.value === savedUser.email &&
+      loginPassword.value === savedUser.password
+    ) {
+      showProfile(savedUser);
+    } else {
+      alert("Wrong Email or Password");
+    }
+  }
+
+  function logout() {
+    showLogin();
+  }
+</script>
+
+</body>
+</html>
